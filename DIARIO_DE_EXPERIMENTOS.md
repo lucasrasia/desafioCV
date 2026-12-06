@@ -37,7 +37,7 @@ O primeiro ciclo do desafio usou pesos oficiais pré-treinados em COCO do YOLO26
 **Pontuação no Kaggle (mAP@0.5)** 86,965%
 
 - O teste usou os pesos `yolo26s.pt` com `imgsz=800`. O CSV arquivado contém as 2.308 imagens de teste, incluindo três sem detecções.
-- A pontuação ficou **0,516 ponto percentual abaixo** dos 87,481% da rodada a 640 px. Entre as duas resoluções testadas com o Small, 640 px obteve o melhor resultado.
+- A pontuação ficou **0,516 ponto percentual abaixo** dos 87,481% da rodada a 640 px sem TTA.
 
 ## 6. YOLO26 Small com entrada de 640 px e TTA
 
@@ -46,7 +46,14 @@ O primeiro ciclo do desafio usou pesos oficiais pré-treinados em COCO do YOLO26
 
 - A entrada voltou para `imgsz=640` e a chamada de inferência usou `augment=True` para habilitar *test-time augmentation* (TTA). Foram mantidos os pesos `yolo26s.pt` e o limiar `conf=0.001`.
 - A saída do notebook registra a geração de `submission_yolo26s_TTA.csv`. O CSV arquivado tem as 2.308 imagens na ordem esperada, 90.312 detecções e nenhum campo de previsão vazio.
-- A rodada teve a melhor pontuação registrada até aqui, **0,879 ponto percentual acima** dos 87,481% do Small a 640 px sem TTA.
+- A rodada ficou **0,879 ponto percentual acima** dos 87,481% do Small a 640 px sem TTA.
+
+## 7. YOLO26 Small com entrada de 960 px e TTA
+
+**Pontuação no Kaggle (mAP@0.5)** 88,420%
+
+- A resolução de entrada subiu para `imgsz=960`, com `yolo26s.pt`, `augment=True` e `conf=0.001`.
+- O resultado ficou **0,060 ponto percentual acima** dos 88,360% a 640 px com TTA. É a maior pontuação registrada no diário.
 
 ## Próximos registros
 
